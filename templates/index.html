@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tugas Mata Kuliah Deep Learning</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* ====== LAYOUT GLOBAL ====== */
+    body {
+      margin: 0;
+      background: #f3f3f3;
+    }
+
+    header {
+      background: #0f9a87;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header .meta {
+      font-size: 0.9rem;
+      margin-top: 6px;
+      color: #cfeee8;
+    }
+
+    /* ====== CONTAINER FLEX (SIDEBAR + MAIN) ====== */
+    .layout-container {
+      display: flex;
+      min-height: calc(100vh - 100px);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ====== SIDEBAR FIXED HIGH ====== */
+    .sidebar {
+      width: 260px;
+      background: #0fa896;
+      padding: 26px 20px;
+      color: white;
+      height: auto;
+      min-height: calc(100vh - 100px);
+      border-right: 4px solid #0d8a7a;
+    }
+
+    .sidebar h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .sidebar ol {
+      padding-left: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #eafffc;
+      text-decoration: none;
+      padding: 8px 4px;
+      border-left: 4px solid transparent;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      border-left: 4px solid #ffffff;
+      color: #ffffff;
+    }
+
+    .sidebar a.active-link {
+      font-weight: bold;
+      color: #ffffff;
+      border-left: 4px solid #ffffff;
+    }
+
+    /* ====== MAIN AREA ====== */
+    .main-area {
+      flex: 1;
+      padding: 35px;
+      background: white;
+    }
+
+    .panel.hidden {
+      display: none;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      background: #e9f7f5;
+      border-radius: 8px;
+      border: 1px solid #cfeee8;
+    }
+
+    /* Card untuk Tugas 3 */
+    .container-card {
+      max-width: 900px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Tugas Mata Kuliah Deep Learning</h1>
+    <div class="meta">
+      Nama: Nurma Febryan Cahyani &nbsp; | &nbsp;
+      NPM: 51422267 &nbsp; | &nbsp;
+      Kelas: 4IA03
+    </div>
+  </header>
+
+  <div class="layout-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <h2>📘 Daftar Tugas</h2>
+      <ol>
+        <li><a href="#" data-page="calculator" class="active-link">Calculator Operator Logika</a></li>
+        <li><a href="#" data-page="wordpred">Prediksi Kata (Bidirectional)</a></li>
+        <li><a href="#" data-page="stockpred">Prediksi Harga Saham</a></li>
+        <li><a href="#" data-page="objectdetect">Deteksi Objek (YOLO)</a></li>
+      </ol>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="main-area" class="main-area">
+
+      <!-- WELCOME -->
+      <div id="welcome" class="panel">
+        <h2>Selamat Datang 👋</h2>
+        <p>Pilih salah satu tugas di panel kiri untuk membuka halaman.</p>
+      </div>
+
+      <!-- TUGAS 1 -->
+      <div id="calculator" class="panel hidden">
+        <h3>Calculator Operator Logika</h3>
+        <label>A:
+          <input id="calc-a" type="number" value="1" min="0" max="1">
+        </label>
+        <label>B:
+          <input id="calc-b" type="number" value="0" min="0" max="1">
+        </label>
+        <label>Operator:
+          <select id="calc-op">
+            <option value="and">AND</option>
+            <option value="or">OR</option>
+            <option value="xor">XOR</option>
+            <option value="nand">NAND</option>
+            <option value="nor">NOR</option>
+            <option value="xnor">XNOR</option>
+          </select>
+        </label>
+        <button id="calc-run" class="btn btn-primary mt-2">Hitung</button>
+        <div id="calc-result" class="result"></div>
+        <div id="truth-table"></div>
+      </div>
+
+      <!-- TUGAS 2 -->
+      <div id="wordpred" class="panel hidden">
+        <h3>Prediksi Kata (Bidirectional)</h3>
+        <textarea id="word-text" rows="3" class="form-control">contoh teks</textarea>
+        <button id="word-run" class="btn btn-primary mt-2">Prediksi Kalimat Selanjutnya</button>
+        <div id="word-result" class="result"></div>
+      </div>
+
+      <!-- TUGAS 3 -->
+      <div id="stockpred" class="panel hidden">
+        <div class="container-card">
+          <h2>📊 Prediksi & Analisis Harga Saham</h2>
+          <form id="stockForm">
+            <div class="mb-3">
+              <label for="symbol">Simbol Saham:</label>
+              <input type="text" id="symbol" class="form-control" placeholder="CUAN" required>
+            </div>
+            <div class="mb-3">
+              <label for="model">Pilih Varian Model:</label>
+              <select id="model" class="form-select">
+                <option value="LSTM">LSTM</option>
+                <option value="GRU">GRU</option>
+                <option value="Bidirectional LSTM">Bidirectional LSTM</option>
+                <option value="Vanilla RNN">Vanilla RNN</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="days">Jumlah Hari Prediksi:</label>
+              <input type="number" id="days" class="form-control" value="7" min="1" max="30">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">🚀 Jalankan Prediksi</button>
+          </form>
+
+          <div id="result-box" class="mt-4" style="display:none">
+            <h5>💡 Hasil Prediksi</h5>
+            <p><strong>Model:</strong> <span id="modelUsed"></span></p>
+            <p><strong>Simbol:</strong> <span id="symbolUsed"></span></p>
+            <p><strong>Periode:</strong> <span id="daysUsed"></span> hari</p>
+            <p class="fs-5 text-success" id="prediction"></p>
+
+            <h6>📈 Grafik Prediksi vs Aktual</h6>
+            <canvas id="comparisonChart" height="130"></canvas>
+
+            <h6 class="mt-4">📊 Grafik Prediksi Saja</h6>
+            <canvas id="stockChart" height="130"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TUGAS 4 -->
+      <div id="objectdetect" class="panel hidden">
+        <h3>Deteksi Objek Menggunakan YOLOv8</h3>
+        <p>Upload gambar untuk dideteksi (jpg/png/jpeg/bmp):</p>
+
+        <input type="file" id="obj-file" accept="image/*" class="form-control w-50">
+        <button id="obj-run" class="btn btn-primary mt-2">Deteksi Objek</button>
+
+        <div id="obj-result" class="mt-3"></div>
+        <img id="obj-output" class="mt-3 img-fluid" style="max-width:800px; display:none;">
+      </div>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

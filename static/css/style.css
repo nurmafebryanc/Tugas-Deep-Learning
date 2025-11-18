@@ -1,0 +1,60 @@
+/* SIDEBAR */
+.sidebar{
+    width: 260px;
+    background: #0f9a87;        /* warna hijau tosca FULL */
+    padding: 26px;
+    border-right: 2px solid #0c7d6e;
+    min-height: 100vh;          /* FULL tinggi halaman */
+    color: white;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar h2{
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #eafffa;
+    font-weight: bold;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #eafffa;
+    padding-bottom: 8px;
+}
+
+/* LIST */
+.sidebar ol{
+    list-style-type: none;      /* hilangkan nomor */
+    padding-left: 0;
+    margin: 0;
+}
+
+.sidebar li{
+    margin-bottom: 12px;
+}
+
+/* LINK */
+.sidebar a{
+    display: block;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.10);
+    border-radius: 8px;
+    color: #dffef8;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: 0.25s;
+    border-left: 4px solid transparent;
+}
+
+/* Hover */
+.sidebar a:hover{
+    background: rgba(255,255,255,0.18);
+    border-left: 4px solid #ffffff;
+    color: white;
+}
+
+/* Aktif */
+.sidebar a.active-link{
+    background: rgba(255,255,255,0.25);
+    border-left: 4px solid #ffffff;
+    color: white;
+    font-weight: bold;
+}
